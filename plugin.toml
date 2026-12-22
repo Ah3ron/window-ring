@@ -1,0 +1,125 @@
+# Window Ring - dithered shimmer dots around the active window.
+#
+# A headless [[service]] follows the focused window (Hyprland) and owns the
+# native companion's lifecycle; one [[layer]] per output hosts a pixelStream
+# view that the companion draws into. All animation and pixel work happens in
+# the companion - the Luau side only publishes geometry.
+
+id = "local/window-ring"
+name = "Window Ring"
+version = "0.1.0"
+plugin_api = 59
+author = "local"
+license = "MIT"
+dependencies = []
+tags = ["effect", "window"]
+icon = "sparkles"
+description = "Dithered dot-field shimmer around the active window (Hyprland)."
+
+[[setting]]
+key = "cell"
+type = "int"
+label_key = "settings.cell.label"
+description_key = "settings.cell.description"
+default = 3
+min = 2
+max = 8
+step = 1
+
+[[setting]]
+key = "corner"
+type = "int"
+label_key = "settings.corner.label"
+description_key = "settings.corner.description"
+default = 10
+min = 0
+max = 40
+step = 1
+
+[[setting]]
+key = "speed"
+type = "double"
+label_key = "settings.speed.label"
+description_key = "settings.speed.description"
+default = 1.0
+min = 0.0
+max = 3.0
+step = 0.05
+
+[[setting]]
+key = "fps"
+type = "int"
+label_key = "settings.fps.label"
+description_key = "settings.fps.description"
+default = 60
+min = 15
+max = 144
+step = 1
+
+[[setting]]
+key = "particles"
+type = "int"
+label_key = "settings.particles.label"
+description_key = "settings.particles.description"
+default = 620
+min = 0
+max = 2000
+step = 20
+
+[[setting]]
+key = "ink_mode"
+type = "select"
+label_key = "settings.ink_mode.label"
+description_key = "settings.ink_mode.description"
+default = "primary"
+options = [
+  { value = "primary", label_key = "settings.ink_mode.options.primary" },
+  { value = "on_surface", label_key = "settings.ink_mode.options.on_surface" },
+  { value = "secondary", label_key = "settings.ink_mode.options.secondary" },
+  { value = "tertiary", label_key = "settings.ink_mode.options.tertiary" },
+  { value = "custom", label_key = "settings.ink_mode.options.custom" },
+]
+
+[[setting]]
+key = "ink_color"
+type = "color"
+label_key = "settings.ink_color.label"
+description_key = "settings.ink_color.description"
+default = "#F5E0DC"
+visible_when = { key = "ink_mode", values = ["custom"] }
+
+[[setting]]
+key = "hide_fullscreen"
+type = "bool"
+label_key = "settings.hide_fullscreen.label"
+description_key = "settings.hide_fullscreen.description"
+default = true
+
+[[setting]]
+key = "refresh_ms"
+type = "int"
+label_key = "settings.refresh_ms.label"
+description_key = "settings.refresh_ms.description"
+default = 200
+min = 50
+max = 1000
+step = 10
+
+[[service]]
+id = "service"
+entry = "service.luau"
+
+# Layer surfaces do not support entry settings; the layer reads the plugin-level
+# settings above through noctalia.getConfig and noctalia.getSetting.
+[[layer]]
+id = "overlay"
+entry = "layer.luau"
+layer = "top"
+anchors = ["top", "bottom", "left", "right"]
+width = 0
+height = 0
+exclusive_zone = -1
+click_through = true
+keyboard = "none"
+output = "all"
+visible = true
