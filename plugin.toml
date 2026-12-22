@@ -114,7 +114,7 @@ entry = "service.luau"
 [[layer]]
 id = "overlay"
 entry = "layer.luau"
-layer = "top"
+layer = "bottom"
 anchors = ["top", "bottom", "left", "right"]
 width = 0
 height = 0
