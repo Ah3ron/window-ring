@@ -298,7 +298,7 @@ fn shimmer(cx: f64, cy: f64, t: f64, corner: f64, term: &Term) -> f64 {
     }
     let s = along_edge(qx, qy, term.w, term.h);
     let tone = 0.42 + 0.34 * (s * 0.021 - t * 1.9).sin() + 0.2 * (s * 0.057 + t * 1.1).sin();
-    tone * (-d / 5.5).exp()
+    tone * (-d / 9.0).exp()
 }
 
 /* ---- flight animation (Flock.vert / RingState.qml) ----------------------- */
@@ -590,7 +590,8 @@ fn render_ring_area(
             }
             let phase = i as f64 * 0.7548776662 + j as f64 * 0.5698402910;
             let order = (phase - phase.floor()) * 0.94 + 0.03;
-            if tone <= order {
+            // Square the density so dots cluster at the edge and thin out farther away.
+            if tone * tone <= order {
                 continue;
             }
             paint_cell(b, st, ax + i as f64 * cell, ay + j as f64 * cell, ink);
